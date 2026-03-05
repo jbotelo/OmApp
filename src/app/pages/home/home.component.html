@@ -1,0 +1,25 @@
+<!--
+  routerLink is Angular's replacement for <a href="...">.
+  Instead of doing a full page reload, routerLink navigates
+  within the Angular app (single-page app navigation).
+-->
+
+<div class="home-container">
+  <header>
+    <h1>Order Management</h1>
+    <button class="logout-btn" (click)="onLogout()">Logout</button>
+  </header>
+
+  <main>
+    <h2>Welcome!</h2>
+    <p>What would you like to do?</p>
+
+    <div class="actions">
+      <!-- routerLink navigates to the create-order route without reloading the page -->
+      <a routerLink="/create-order" class="action-card">
+        <span class="action-title">Create New Order</span>
+        <span class="action-desc">Fill out a form to create a new customer order</span>
+      </a>
+    </div>
+  </main>
+</div>

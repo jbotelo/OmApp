@@ -1,0 +1,79 @@
+<!--
+  New concepts here:
+
+  *ngFor="let item of orderItems; let i = index"
+    → STRUCTURAL DIRECTIVE that loops. It repeats the element once per item
+      in the orderItems array. "let i = index" gives us the current index (0, 1, 2...).
+
+  [(ngModel)]="item.productId"
+    → Two-way binds to a specific item's property in the array.
+
+  (click)="removeItem(i)"
+    → Passes the loop index to the removeItem method so we know which item to remove.
+-->
+
+<div class="create-order-container">
+  <header>
+    <a routerLink="/home" class="back-link">&larr; Back to Home</a>
+    <h1>Create New Order</h1>
+  </header>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div class="form-section">
+    <div class="form-group">
+      <label for="customerName">Customer Name</label>
+      <input
+        id="customerName"
+        type="text"
+        [(ngModel)]="customerName"
+        placeholder="Enter customer name"
+      />
+    </div>
+  </div>
+
+  <div class="form-section">
+    <div class="section-header">
+      <h2>Order Items</h2>
+      <button type="button" class="add-btn" (click)="addItem()">+ Add Item</button>
+    </div>
+
+    <!-- Loop through each order item -->
+    <div *ngFor="let item of orderItems; let i = index" class="item-row">
+      <div class="item-number">Item {{ i + 1 }}</div>
+
+      <div class="item-fields">
+        <div class="form-group">
+          <label>Product ID</label>
+          <input type="number" [(ngModel)]="item.productId" placeholder="Product ID" />
+        </div>
+
+        <div class="form-group">
+          <label>Quantity</label>
+          <input type="number" [(ngModel)]="item.quantity" min="1" placeholder="Quantity" />
+        </div>
+
+        <div class="form-group">
+          <label>Price</label>
+          <input type="number" [(ngModel)]="item.price" step="0.01" min="0" placeholder="Price" />
+        </div>
+
+        <!-- Only show remove button if there's more than 1 item -->
+        <button
+          *ngIf="orderItems.length > 1"
+          type="button"
+          class="remove-btn"
+          (click)="removeItem(i)"
+        >
+          Remove
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <button class="submit-btn" (click)="onSubmit()" [disabled]="isLoading">
+    {{ isLoading ? 'Creating...' : 'Create Order' }}
+  </button>
+</div>

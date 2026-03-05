@@ -1,0 +1,77 @@
+<!--
+  New concepts:
+
+  ngOnInit → lifecycle hook, called once when the component initializes.
+  ActivatedRoute → gives access to the current URL's parameters.
+  route.snapshot.paramMap.get('id') → reads the :id from the URL.
+
+  *ngIf="isLoading" / *ngIf="order" → conditional rendering.
+  We show a loading message, then the data, then errors — never all at once.
+
+  {{ order.createDate | date:'medium' }} → PIPE. The "|" (pipe) transforms
+  a value before displaying it. "date:'medium'" formats an ISO date string
+  into a human-readable format like "Mar 4, 2026, 3:45:00 PM".
+-->
+
+<div class="order-details-container">
+  <header>
+    <a routerLink="/home" class="back-link">&larr; Back to Home</a>
+    <h1>Order Details</h1>
+  </header>
+
+  <!-- Loading state -->
+  <div *ngIf="isLoading" class="loading">
+    Loading order...
+  </div>
+
+  <!-- Error state -->
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <!-- Order data (only shown when order is loaded) -->
+  <div *ngIf="order" class="order-card">
+    <div class="order-header">
+      <div>
+        <span class="label">Order ID</span>
+        <span class="value">#{{ order.orderID }}</span>
+      </div>
+      <div>
+        <span class="label">Date</span>
+        <span class="value">{{ order.createDate | date:'medium' }}</span>
+      </div>
+      <div>
+        <span class="label">Customer</span>
+        <span class="value">{{ order.customerName || 'N/A' }}</span>
+      </div>
+    </div>
+
+    <h2>Items</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Product ID</th>
+          <th>Quantity</th>
+          <th>Price</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of order.orderItems">
+          <td>{{ item.productId }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>{{ item.price | currency }}</td>
+          <td>{{ item.price * item.quantity | currency }}</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td colspan="3" class="total-label">Total</td>
+          <td class="total-value">{{ getTotal() | currency }}</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <a routerLink="/create-order" class="new-order-link">Create Another Order</a>
+  </div>
+</div>
